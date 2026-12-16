@@ -66,7 +66,7 @@ benchmark.md: $(EMBEDMD) tmp/load_help.txt
 	$(EMBEDMD) -w docs/benchmark.md
 
 observatorium: vendor main.go $(wildcard *.go) $(wildcard */*.go)
-	CGO_ENABLED=1 GOOS=$(OS) GOARCH=$(GOARCH) GO111MODULE=on GOPROXY=https://proxy.golang.org go build -mod vendor -a -ldflags '-s -w' -o $@ .
+	 GOFIPS140=v1.26.0 GOOS=$(OS) GOARCH=$(GOARCH) GO111MODULE=on GOPROXY=https://proxy.golang.org go build -mod vendor -a -ldflags '-s -w' -o $@ .
 
 .PHONY: build
 build: observatorium
@@ -110,7 +110,7 @@ test: build test-unit test-integration
 
 .PHONY: test-unit
 test-unit:
-	CGO_ENABLED=1 GO111MODULE=on go test -mod vendor -v -race -short ./...
+	GOFIPS140=v1.26.0 GO111MODULE=on go test -mod vendor -v -race -short ./...
 
 .PHONY: test-integration
 test-integration: build integration-test-dependencies generate-cert
