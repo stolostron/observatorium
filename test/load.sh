@@ -188,4 +188,4 @@ generate_report "$output_format"
 
 printf "\tDone.\n"
 
-exit $?
+exit 0
